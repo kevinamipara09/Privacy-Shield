@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Shield</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="shield-icon">🛡️</div>
+                    <h1 class="title">Privacy Shield</h1>
+                </div>
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Inactive</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Toggle -->
+        <div class="main-toggle-section">
+            <div class="toggle-card">
+                <div class="toggle-info">
+                    <h2>Protection Status</h2>
+                    <p>Enable real-time snooping detection</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="mainToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Person Limit -->
+        <div class="settings-section">
+            <div class="setting-card">
+                <div class="setting-header">
+                    <div class="setting-icon">👥</div>
+                    <div class="setting-info">
+                        <h3>Authorized Viewers</h3>
+                        <p>Maximum number of people allowed</p>
+                    </div>
+                </div>
+                <div class="person-limit-control">
+                    <button class="limit-btn" id="decreaseLimit">−</button>
+                    <div class="limit-display">
+                        <span class="limit-number" id="limitNumber">1</span>
+                        <span class="limit-label">person</span>
+                    </div>
+                    <button class="limit-btn" id="increaseLimit">+</button>
+                </div>
+            </div>
+
+            <!-- Protection Mode -->
+            <div class="setting-card">
+                <div class="setting-header">
+                    <div class="setting-icon">🔒</div>
+                    <div class="setting-info">
+                        <h3>Protection Mode</h3>
+                        <p>Choose how to respond to threats</p>
+                    </div>
+                </div>
+                <div class="mode-selector">
+                    <label class="mode-option">
+                        <input type="radio" name="protectionMode" value="blur" checked>
+                        <span class="mode-card">
+                            <span class="mode-emoji">🌫️</span>
+                            <span class="mode-name">Blur Screen</span>
+                        </span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="protectionMode" value="popup">
+                        <span class="mode-card">
+                            <span class="mode-emoji">⚠️</span>
+                            <span class="mode-name">Alert Popup</span>
+                        </span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="protectionMode" value="block">
+                        <span class="mode-card">
+                            <span class="mode-emoji">🚫</span>
+                            <span class="mode-name">Block Screen</span>
+                        </span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="protectionMode" value="overlay">
+                        <span class="mode-card">
+                            <span class="mode-emoji">🎭</span>
+                            <span class="mode-name">Privacy Overlay</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Site Controls -->
+            <div class="setting-card">
+                <div class="setting-header">
+                    <div class="setting-icon">🌐</div>
+                    <div class="setting-info">
+                        <h3>Current Site</h3>
+                        <p id="currentSite">Loading...</p>
+                    </div>
+                </div>
+                <button class="action-btn" id="pauseSiteBtn">
+                    <span class="btn-icon">⏸️</span>
+                    <span class="btn-text">Pause on This Site</span>
+                </button>
+            </div>
+
+            <!-- Additional Settings -->
+            <div class="setting-card">
+                <div class="setting-header">
+                    <div class="setting-icon">⚙️</div>
+                    <div class="setting-info">
+                        <h3>Advanced Settings</h3>
+                    </div>
+                </div>
+                <div class="advanced-options">
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="soundAlert">
+                        <span class="checkbox-label">
+                            <span class="checkbox-text">Sound Alert</span>
+                            <span class="checkbox-desc">Play sound on detection</span>
+                        </span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="showNotification">
+                        <span class="checkbox-label">
+                            <span class="checkbox-text">Notifications</span>
+                            <span class="checkbox-desc">Show desktop notifications</span>
+                        </span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="logActivity" checked>
+                        <span class="checkbox-label">
+                            <span class="checkbox-text">Activity Log</span>
+                            <span class="checkbox-desc">Track detection events</span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-card">
+                <h3>Protection Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="threatsBlocked">0</div>
+                        <div class="stat-label">Threats Blocked</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeTime">0h</div>
+                        <div class="stat-label">Active Time</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="sitesProtected">0</div>
+                        <div class="stat-label">Sites Protected</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <button class="footer-btn" id="registerFaceBtn">
+                <span>👤</span> Register Face
+            </button>
+            <button class="footer-btn" id="viewLogsBtn">
+                <span>📊</span> View Logs
+            </button>
+            <button class="footer-btn" id="resetBtn">
+                <span>🔄</span> Reset
+            </button>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

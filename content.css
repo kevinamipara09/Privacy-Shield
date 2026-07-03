@@ -1,0 +1,57 @@
+/* Content Script Styles */
+
+#privacy-shield-blur {
+    animation: fadeIn 0.3s ease-out;
+}
+
+#privacy-shield-popup {
+    animation: fadeIn 0.3s ease-out;
+}
+
+#privacy-shield-block {
+    animation: fadeIn 0.5s ease-out;
+}
+
+#privacy-shield-overlay {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    25% {
+        transform: translate(-50%, -50%) rotate(-5deg);
+    }
+
+    75% {
+        transform: translate(-50%, -50%) rotate(5deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}

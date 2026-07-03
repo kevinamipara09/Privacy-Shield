@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Registration - Privacy Shield</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="face-registration.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="shield-icon">🛡️</div>
+                <h1>Face Registration</h1>
+            </div>
+            <p class="subtitle">Register authorized users for Privacy Shield</p>
+        </header>
+
+        <!-- Registration Steps -->
+        <div class="steps-container">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <span>Capture Face</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <span>Liveness Check</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <span>Save Profile</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Camera Setup -->
+        <div class="step-content" id="step1">
+            <div class="camera-section">
+                <div class="video-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div class="face-overlay" id="faceOverlay">
+                        <div class="face-guide">
+                            <div class="guide-text">Position your face in the circle</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    <h3>📸 Face Capture Instructions</h3>
+                    <ul>
+                        <li>✅ Look directly at the camera</li>
+                        <li>✅ Ensure good lighting on your face</li>
+                        <li>✅ Remove glasses if possible</li>
+                        <li>✅ Keep a neutral expression</li>
+                        <li>✅ Position face in the circle guide</li>
+                    </ul>
+                </div>
+
+                <button class="btn-primary" id="captureBtn" disabled>
+                    <span class="btn-icon">📷</span>
+                    <span>Capture Face</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: Liveness Detection -->
+        <div class="step-content hidden" id="step2">
+            <div class="liveness-section">
+                <div class="liveness-video-container">
+                    <video id="livenessVideo" autoplay playsinline></video>
+                    <canvas id="livenessCanvas" style="display: none;"></canvas>
+                    <div class="liveness-overlay">
+                        <div class="liveness-instruction" id="livenessInstruction">
+                            👁️ Please blink your eyes
+                        </div>
+                        <div class="liveness-progress">
+                            <div class="progress-bar" id="livenessProgress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="liveness-info">
+                    <h3>🔒 Liveness Verification</h3>
+                    <p>This prevents unauthorized access using photos or videos.</p>
+                    <div class="liveness-steps">
+                        <div class="liveness-step" id="blinkStep">
+                            <span class="step-icon">👁️</span>
+                            <span class="step-text">Blink Detection</span>
+                            <span class="step-status">⏳</span>
+                        </div>
+                        <div class="liveness-step" id="movementStep">
+                            <span class="step-icon">↔️</span>
+                            <span class="step-text">Head Movement</span>
+                            <span class="step-status">⏳</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="startLivenessBtn">
+                    <span class="btn-icon">🔍</span>
+                    <span>Start Liveness Check</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Save Profile -->
+        <div class="step-content hidden" id="step3">
+            <div class="profile-section">
+                <div class="captured-face">
+                    <img id="capturedImage" alt="Captured Face">
+                    <div class="verified-badge">✅ Verified</div>
+                </div>
+
+                <div class="profile-form">
+                    <h3>👤 User Profile</h3>
+
+                    <div class="form-group">
+                        <label for="userName">Name</label>
+                        <input type="text" id="userName" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userRole">Role (Optional)</label>
+                        <input type="text" id="userRole" placeholder="e.g., Owner, Family Member">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="primaryUser">
+                            <span>Set as primary user</span>
+                        </label>
+                    </div>
+
+                    <div class="encryption-info">
+                        <div class="info-icon">🔐</div>
+                        <div class="info-text">
+                            <strong>Encrypted Storage</strong>
+                            <p>Your face data is encrypted and stored locally. Never sent to any server.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-secondary" id="retakeBtn">
+                        <span>🔄 Retake Photo</span>
+                    </button>
+                    <button class="btn-primary" id="saveProfileBtn">
+                        <span class="btn-icon">💾</span>
+                        <span>Save Profile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registered Users List -->
+        <div class="registered-users" id="registeredUsers">
+            <h3>👥 Registered Users</h3>
+            <div class="users-grid" id="usersGrid">
+                <!-- Users will be added here dynamically -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <button class="footer-btn" id="backBtn">
+                <span>← Back to Settings</span>
+            </button>
+            <button class="footer-btn" id="uploadImageBtn">
+                <span>📁 Upload Face Image</span>
+            </button>
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+        </footer>
+    </div>
+
+    <script src="face-registration.js"></script>
+</body>
+
+</html>
